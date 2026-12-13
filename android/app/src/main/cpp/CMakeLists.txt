@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22)
+project(finjni CXX)
+add_library(finjni SHARED jni.cpp)
+target_include_directories(finjni PRIVATE ../../../../../src)
+target_compile_features(finjni PRIVATE cxx_std_17)
