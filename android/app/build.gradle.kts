@@ -5,13 +5,21 @@ plugins {
 }
 android {
     namespace = "com.somil.dailyfin"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.somil.dailyfin"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
+    }
+    val ks = System.getenv("KEYSTORE_FILE")
+    if (ks != null) {
+        signingConfigs.create("release") {
+            storeFile = file(ks); storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "dailyfin"; keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
+        buildTypes.getByName("release") { signingConfig = signingConfigs.getByName("release") }
     }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
     buildFeatures { compose = true }
