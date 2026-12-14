@@ -1,2 +1,7 @@
 .git-sha1-backup/
-.build/
+*.jks
+*.keystore
+build/
+.gradle/
+.cxx/
+local.properties
